@@ -30,14 +30,13 @@ package org.openjdk.jextract.clang.libclang;
 import java.lang.invoke.*;
 import java.lang.foreign.*;
 import java.nio.ByteOrder;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.*;
 import java.util.function.*;
 import java.util.stream.*;
-
 import static java.lang.foreign.ValueLayout.*;
 import static java.lang.foreign.MemoryLayout.PathElement.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class Index_h extends Index_h$shared {
 
@@ -47,7 +46,7 @@ public class Index_h extends Index_h$shared {
 
     static final Arena LIBRARY_ARENA = Arena.ofAuto();
 
-    static final SymbolLookup SYMBOL_LOOKUP ;
+    static final SymbolLookup SYMBOL_LOOKUP;
 
     static {
         String osName = System.getProperty("os.name");
@@ -233,6 +232,228 @@ public class Index_h extends Index_h$shared {
            throw new AssertionError("should not reach here", ex$);
         }
     }
+    /**
+     * {@snippet lang=c :
+     * typedef void *CXIndex
+     * }
+     */
+    public static final AddressLayout CXIndex = Index_h.C_POINTER;
+    /**
+     * {@snippet lang=c :
+     * typedef struct CXTranslationUnitImpl *CXTranslationUnit
+     * }
+     */
+    public static final AddressLayout CXTranslationUnit = Index_h.C_POINTER;
+    private static final int CXCursor_ExceptionSpecificationKind_None = (int)0L;
+    /**
+     * {@snippet lang=c :
+     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_None = 0
+     * }
+     */
+    public static int CXCursor_ExceptionSpecificationKind_None() {
+        return CXCursor_ExceptionSpecificationKind_None;
+    }
+    private static final int CXCursor_ExceptionSpecificationKind_DynamicNone = (int)1L;
+    /**
+     * {@snippet lang=c :
+     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_DynamicNone = 1
+     * }
+     */
+    public static int CXCursor_ExceptionSpecificationKind_DynamicNone() {
+        return CXCursor_ExceptionSpecificationKind_DynamicNone;
+    }
+    private static final int CXCursor_ExceptionSpecificationKind_Dynamic = (int)2L;
+    /**
+     * {@snippet lang=c :
+     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_Dynamic = 2
+     * }
+     */
+    public static int CXCursor_ExceptionSpecificationKind_Dynamic() {
+        return CXCursor_ExceptionSpecificationKind_Dynamic;
+    }
+    private static final int CXCursor_ExceptionSpecificationKind_MSAny = (int)3L;
+    /**
+     * {@snippet lang=c :
+     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_MSAny = 3
+     * }
+     */
+    public static int CXCursor_ExceptionSpecificationKind_MSAny() {
+        return CXCursor_ExceptionSpecificationKind_MSAny;
+    }
+    private static final int CXCursor_ExceptionSpecificationKind_BasicNoexcept = (int)4L;
+    /**
+     * {@snippet lang=c :
+     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_BasicNoexcept = 4
+     * }
+     */
+    public static int CXCursor_ExceptionSpecificationKind_BasicNoexcept() {
+        return CXCursor_ExceptionSpecificationKind_BasicNoexcept;
+    }
+    private static final int CXCursor_ExceptionSpecificationKind_ComputedNoexcept = (int)5L;
+    /**
+     * {@snippet lang=c :
+     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_ComputedNoexcept = 5
+     * }
+     */
+    public static int CXCursor_ExceptionSpecificationKind_ComputedNoexcept() {
+        return CXCursor_ExceptionSpecificationKind_ComputedNoexcept;
+    }
+    private static final int CXCursor_ExceptionSpecificationKind_Unevaluated = (int)6L;
+    /**
+     * {@snippet lang=c :
+     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_Unevaluated = 6
+     * }
+     */
+    public static int CXCursor_ExceptionSpecificationKind_Unevaluated() {
+        return CXCursor_ExceptionSpecificationKind_Unevaluated;
+    }
+    private static final int CXCursor_ExceptionSpecificationKind_Uninstantiated = (int)7L;
+    /**
+     * {@snippet lang=c :
+     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_Uninstantiated = 7
+     * }
+     */
+    public static int CXCursor_ExceptionSpecificationKind_Uninstantiated() {
+        return CXCursor_ExceptionSpecificationKind_Uninstantiated;
+    }
+    private static final int CXCursor_ExceptionSpecificationKind_Unparsed = (int)8L;
+    /**
+     * {@snippet lang=c :
+     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_Unparsed = 8
+     * }
+     */
+    public static int CXCursor_ExceptionSpecificationKind_Unparsed() {
+        return CXCursor_ExceptionSpecificationKind_Unparsed;
+    }
+    private static final int CXCursor_ExceptionSpecificationKind_NoThrow = (int)9L;
+    /**
+     * {@snippet lang=c :
+     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_NoThrow = 9
+     * }
+     */
+    public static int CXCursor_ExceptionSpecificationKind_NoThrow() {
+        return CXCursor_ExceptionSpecificationKind_NoThrow;
+    }
+
+    private static class clang_createIndex {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Index_h.C_POINTER,
+            Index_h.C_INT,
+            Index_h.C_INT
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_createIndex");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * CXIndex clang_createIndex(int excludeDeclarationsFromPCH, int displayDiagnostics)
+     * }
+     */
+    public static FunctionDescriptor clang_createIndex$descriptor() {
+        return clang_createIndex.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * CXIndex clang_createIndex(int excludeDeclarationsFromPCH, int displayDiagnostics)
+     * }
+     */
+    public static MethodHandle clang_createIndex$handle() {
+        return clang_createIndex.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * CXIndex clang_createIndex(int excludeDeclarationsFromPCH, int displayDiagnostics)
+     * }
+     */
+    public static MemorySegment clang_createIndex$address() {
+        return clang_createIndex.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * CXIndex clang_createIndex(int excludeDeclarationsFromPCH, int displayDiagnostics)
+     * }
+     */
+    public static MemorySegment clang_createIndex(int excludeDeclarationsFromPCH, int displayDiagnostics) {
+        var mh$ = clang_createIndex.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("clang_createIndex", excludeDeclarationsFromPCH, displayDiagnostics);
+            }
+            return (MemorySegment)mh$.invokeExact(excludeDeclarationsFromPCH, displayDiagnostics);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class clang_disposeIndex {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(
+            Index_h.C_POINTER
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_disposeIndex");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * void clang_disposeIndex(CXIndex index)
+     * }
+     */
+    public static FunctionDescriptor clang_disposeIndex$descriptor() {
+        return clang_disposeIndex.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * void clang_disposeIndex(CXIndex index)
+     * }
+     */
+    public static MethodHandle clang_disposeIndex$handle() {
+        return clang_disposeIndex.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * void clang_disposeIndex(CXIndex index)
+     * }
+     */
+    public static MemorySegment clang_disposeIndex$address() {
+        return clang_disposeIndex.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * void clang_disposeIndex(CXIndex index)
+     * }
+     */
+    public static void clang_disposeIndex(MemorySegment index) {
+        var mh$ = clang_disposeIndex.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("clang_disposeIndex", index);
+            }
+            mh$.invokeExact(index);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
 
     private static class clang_getFileName {
         public static final FunctionDescriptor DESC = FunctionDescriptor.of(
@@ -306,7 +527,7 @@ public class Index_h extends Index_h$shared {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * CXSourceLocation clang_getNullLocation(void)
+     * CXSourceLocation clang_getNullLocation()
      * }
      */
     public static FunctionDescriptor clang_getNullLocation$descriptor() {
@@ -316,7 +537,7 @@ public class Index_h extends Index_h$shared {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * CXSourceLocation clang_getNullLocation(void)
+     * CXSourceLocation clang_getNullLocation()
      * }
      */
     public static MethodHandle clang_getNullLocation$handle() {
@@ -326,7 +547,7 @@ public class Index_h extends Index_h$shared {
     /**
      * Address for:
      * {@snippet lang=c :
-     * CXSourceLocation clang_getNullLocation(void)
+     * CXSourceLocation clang_getNullLocation()
      * }
      */
     public static MemorySegment clang_getNullLocation$address() {
@@ -335,7 +556,7 @@ public class Index_h extends Index_h$shared {
 
     /**
      * {@snippet lang=c :
-     * CXSourceLocation clang_getNullLocation(void)
+     * CXSourceLocation clang_getNullLocation()
      * }
      */
     public static MemorySegment clang_getNullLocation(SegmentAllocator allocator) {
@@ -406,6 +627,131 @@ public class Index_h extends Index_h$shared {
                 traceDowncall("clang_equalLocations", loc1, loc2);
             }
             return (int)mh$.invokeExact(loc1, loc2);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class clang_getLocation {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            CXSourceLocation.layout(),
+            Index_h.C_POINTER,
+            Index_h.C_POINTER,
+            Index_h.C_INT,
+            Index_h.C_INT
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_getLocation");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * CXSourceLocation clang_getLocation(CXTranslationUnit tu, CXFile file, unsigned int line, unsigned int column)
+     * }
+     */
+    public static FunctionDescriptor clang_getLocation$descriptor() {
+        return clang_getLocation.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * CXSourceLocation clang_getLocation(CXTranslationUnit tu, CXFile file, unsigned int line, unsigned int column)
+     * }
+     */
+    public static MethodHandle clang_getLocation$handle() {
+        return clang_getLocation.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * CXSourceLocation clang_getLocation(CXTranslationUnit tu, CXFile file, unsigned int line, unsigned int column)
+     * }
+     */
+    public static MemorySegment clang_getLocation$address() {
+        return clang_getLocation.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * CXSourceLocation clang_getLocation(CXTranslationUnit tu, CXFile file, unsigned int line, unsigned int column)
+     * }
+     */
+    public static MemorySegment clang_getLocation(SegmentAllocator allocator, MemorySegment tu, MemorySegment file, int line, int column) {
+        var mh$ = clang_getLocation.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("clang_getLocation", allocator, tu, file, line, column);
+            }
+            return (MemorySegment)mh$.invokeExact(allocator, tu, file, line, column);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class clang_getLocationForOffset {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            CXSourceLocation.layout(),
+            Index_h.C_POINTER,
+            Index_h.C_POINTER,
+            Index_h.C_INT
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_getLocationForOffset");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * CXSourceLocation clang_getLocationForOffset(CXTranslationUnit tu, CXFile file, unsigned int offset)
+     * }
+     */
+    public static FunctionDescriptor clang_getLocationForOffset$descriptor() {
+        return clang_getLocationForOffset.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * CXSourceLocation clang_getLocationForOffset(CXTranslationUnit tu, CXFile file, unsigned int offset)
+     * }
+     */
+    public static MethodHandle clang_getLocationForOffset$handle() {
+        return clang_getLocationForOffset.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * CXSourceLocation clang_getLocationForOffset(CXTranslationUnit tu, CXFile file, unsigned int offset)
+     * }
+     */
+    public static MemorySegment clang_getLocationForOffset$address() {
+        return clang_getLocationForOffset.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * CXSourceLocation clang_getLocationForOffset(CXTranslationUnit tu, CXFile file, unsigned int offset)
+     * }
+     */
+    public static MemorySegment clang_getLocationForOffset(SegmentAllocator allocator, MemorySegment tu, MemorySegment file, int offset) {
+        var mh$ = clang_getLocationForOffset.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("clang_getLocationForOffset", allocator, tu, file, offset);
+            }
+            return (MemorySegment)mh$.invokeExact(allocator, tu, file, offset);
         } catch (Error | RuntimeException ex) {
            throw ex;
         } catch (Throwable ex$) {
@@ -526,6 +872,67 @@ public class Index_h extends Index_h$shared {
                 traceDowncall("clang_Location_isFromMainFile", location);
             }
             return (int)mh$.invokeExact(location);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class clang_getRange {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            CXSourceRange.layout(),
+            CXSourceLocation.layout(),
+            CXSourceLocation.layout()
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_getRange");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * CXSourceRange clang_getRange(CXSourceLocation begin, CXSourceLocation end)
+     * }
+     */
+    public static FunctionDescriptor clang_getRange$descriptor() {
+        return clang_getRange.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * CXSourceRange clang_getRange(CXSourceLocation begin, CXSourceLocation end)
+     * }
+     */
+    public static MethodHandle clang_getRange$handle() {
+        return clang_getRange.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * CXSourceRange clang_getRange(CXSourceLocation begin, CXSourceLocation end)
+     * }
+     */
+    public static MemorySegment clang_getRange$address() {
+        return clang_getRange.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * CXSourceRange clang_getRange(CXSourceLocation begin, CXSourceLocation end)
+     * }
+     */
+    public static MemorySegment clang_getRange(SegmentAllocator allocator, MemorySegment begin, MemorySegment end) {
+        var mh$ = clang_getRange.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("clang_getRange", allocator, begin, end);
+            }
+            return (MemorySegment)mh$.invokeExact(allocator, begin, end);
         } catch (Error | RuntimeException ex) {
            throw ex;
         } catch (Throwable ex$) {
@@ -1007,6 +1414,127 @@ public class Index_h extends Index_h$shared {
         }
     }
 
+    private static class clang_getNumDiagnostics {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Index_h.C_INT,
+            Index_h.C_POINTER
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_getNumDiagnostics");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * unsigned int clang_getNumDiagnostics(CXTranslationUnit Unit)
+     * }
+     */
+    public static FunctionDescriptor clang_getNumDiagnostics$descriptor() {
+        return clang_getNumDiagnostics.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * unsigned int clang_getNumDiagnostics(CXTranslationUnit Unit)
+     * }
+     */
+    public static MethodHandle clang_getNumDiagnostics$handle() {
+        return clang_getNumDiagnostics.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * unsigned int clang_getNumDiagnostics(CXTranslationUnit Unit)
+     * }
+     */
+    public static MemorySegment clang_getNumDiagnostics$address() {
+        return clang_getNumDiagnostics.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * unsigned int clang_getNumDiagnostics(CXTranslationUnit Unit)
+     * }
+     */
+    public static int clang_getNumDiagnostics(MemorySegment Unit) {
+        var mh$ = clang_getNumDiagnostics.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("clang_getNumDiagnostics", Unit);
+            }
+            return (int)mh$.invokeExact(Unit);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class clang_getDiagnostic {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Index_h.C_POINTER,
+            Index_h.C_POINTER,
+            Index_h.C_INT
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_getDiagnostic");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * CXDiagnostic clang_getDiagnostic(CXTranslationUnit Unit, unsigned int Index)
+     * }
+     */
+    public static FunctionDescriptor clang_getDiagnostic$descriptor() {
+        return clang_getDiagnostic.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * CXDiagnostic clang_getDiagnostic(CXTranslationUnit Unit, unsigned int Index)
+     * }
+     */
+    public static MethodHandle clang_getDiagnostic$handle() {
+        return clang_getDiagnostic.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * CXDiagnostic clang_getDiagnostic(CXTranslationUnit Unit, unsigned int Index)
+     * }
+     */
+    public static MemorySegment clang_getDiagnostic$address() {
+        return clang_getDiagnostic.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * CXDiagnostic clang_getDiagnostic(CXTranslationUnit Unit, unsigned int Index)
+     * }
+     */
+    public static MemorySegment clang_getDiagnostic(MemorySegment Unit, int Index) {
+        var mh$ = clang_getDiagnostic.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("clang_getDiagnostic", Unit, Index);
+            }
+            return (MemorySegment)mh$.invokeExact(Unit, Index);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
     private static class clang_disposeDiagnostic {
         public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(
             Index_h.C_POINTER
@@ -1193,7 +1721,7 @@ public class Index_h extends Index_h$shared {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * unsigned int clang_defaultDiagnosticDisplayOptions(void)
+     * unsigned int clang_defaultDiagnosticDisplayOptions()
      * }
      */
     public static FunctionDescriptor clang_defaultDiagnosticDisplayOptions$descriptor() {
@@ -1203,7 +1731,7 @@ public class Index_h extends Index_h$shared {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * unsigned int clang_defaultDiagnosticDisplayOptions(void)
+     * unsigned int clang_defaultDiagnosticDisplayOptions()
      * }
      */
     public static MethodHandle clang_defaultDiagnosticDisplayOptions$handle() {
@@ -1213,7 +1741,7 @@ public class Index_h extends Index_h$shared {
     /**
      * Address for:
      * {@snippet lang=c :
-     * unsigned int clang_defaultDiagnosticDisplayOptions(void)
+     * unsigned int clang_defaultDiagnosticDisplayOptions()
      * }
      */
     public static MemorySegment clang_defaultDiagnosticDisplayOptions$address() {
@@ -1222,7 +1750,7 @@ public class Index_h extends Index_h$shared {
 
     /**
      * {@snippet lang=c :
-     * unsigned int clang_defaultDiagnosticDisplayOptions(void)
+     * unsigned int clang_defaultDiagnosticDisplayOptions()
      * }
      */
     public static int clang_defaultDiagnosticDisplayOptions() {
@@ -1412,474 +1940,6 @@ public class Index_h extends Index_h$shared {
                 traceDowncall("clang_getDiagnosticSpelling", allocator, x0);
             }
             return (MemorySegment)mh$.invokeExact(allocator, x0);
-        } catch (Error | RuntimeException ex) {
-           throw ex;
-        } catch (Throwable ex$) {
-           throw new AssertionError("should not reach here", ex$);
-        }
-    }
-    /**
-     * {@snippet lang=c :
-     * typedef void *CXIndex
-     * }
-     */
-    public static final AddressLayout CXIndex = Index_h.C_POINTER;
-    /**
-     * {@snippet lang=c :
-     * typedef struct CXTranslationUnitImpl *CXTranslationUnit
-     * }
-     */
-    public static final AddressLayout CXTranslationUnit = Index_h.C_POINTER;
-    private static final int CXCursor_ExceptionSpecificationKind_None = (int)0L;
-    /**
-     * {@snippet lang=c :
-     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_None = 0
-     * }
-     */
-    public static int CXCursor_ExceptionSpecificationKind_None() {
-        return CXCursor_ExceptionSpecificationKind_None;
-    }
-    private static final int CXCursor_ExceptionSpecificationKind_DynamicNone = (int)1L;
-    /**
-     * {@snippet lang=c :
-     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_DynamicNone = 1
-     * }
-     */
-    public static int CXCursor_ExceptionSpecificationKind_DynamicNone() {
-        return CXCursor_ExceptionSpecificationKind_DynamicNone;
-    }
-    private static final int CXCursor_ExceptionSpecificationKind_Dynamic = (int)2L;
-    /**
-     * {@snippet lang=c :
-     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_Dynamic = 2
-     * }
-     */
-    public static int CXCursor_ExceptionSpecificationKind_Dynamic() {
-        return CXCursor_ExceptionSpecificationKind_Dynamic;
-    }
-    private static final int CXCursor_ExceptionSpecificationKind_MSAny = (int)3L;
-    /**
-     * {@snippet lang=c :
-     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_MSAny = 3
-     * }
-     */
-    public static int CXCursor_ExceptionSpecificationKind_MSAny() {
-        return CXCursor_ExceptionSpecificationKind_MSAny;
-    }
-    private static final int CXCursor_ExceptionSpecificationKind_BasicNoexcept = (int)4L;
-    /**
-     * {@snippet lang=c :
-     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_BasicNoexcept = 4
-     * }
-     */
-    public static int CXCursor_ExceptionSpecificationKind_BasicNoexcept() {
-        return CXCursor_ExceptionSpecificationKind_BasicNoexcept;
-    }
-    private static final int CXCursor_ExceptionSpecificationKind_ComputedNoexcept = (int)5L;
-    /**
-     * {@snippet lang=c :
-     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_ComputedNoexcept = 5
-     * }
-     */
-    public static int CXCursor_ExceptionSpecificationKind_ComputedNoexcept() {
-        return CXCursor_ExceptionSpecificationKind_ComputedNoexcept;
-    }
-    private static final int CXCursor_ExceptionSpecificationKind_Unevaluated = (int)6L;
-    /**
-     * {@snippet lang=c :
-     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_Unevaluated = 6
-     * }
-     */
-    public static int CXCursor_ExceptionSpecificationKind_Unevaluated() {
-        return CXCursor_ExceptionSpecificationKind_Unevaluated;
-    }
-    private static final int CXCursor_ExceptionSpecificationKind_Uninstantiated = (int)7L;
-    /**
-     * {@snippet lang=c :
-     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_Uninstantiated = 7
-     * }
-     */
-    public static int CXCursor_ExceptionSpecificationKind_Uninstantiated() {
-        return CXCursor_ExceptionSpecificationKind_Uninstantiated;
-    }
-    private static final int CXCursor_ExceptionSpecificationKind_Unparsed = (int)8L;
-    /**
-     * {@snippet lang=c :
-     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_Unparsed = 8
-     * }
-     */
-    public static int CXCursor_ExceptionSpecificationKind_Unparsed() {
-        return CXCursor_ExceptionSpecificationKind_Unparsed;
-    }
-    private static final int CXCursor_ExceptionSpecificationKind_NoThrow = (int)9L;
-    /**
-     * {@snippet lang=c :
-     * enum CXCursor_ExceptionSpecificationKind.CXCursor_ExceptionSpecificationKind_NoThrow = 9
-     * }
-     */
-    public static int CXCursor_ExceptionSpecificationKind_NoThrow() {
-        return CXCursor_ExceptionSpecificationKind_NoThrow;
-    }
-
-    private static class clang_createIndex {
-        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
-            Index_h.C_POINTER,
-            Index_h.C_INT,
-            Index_h.C_INT
-        );
-
-        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_createIndex");
-
-        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
-    }
-
-    /**
-     * Function descriptor for:
-     * {@snippet lang=c :
-     * CXIndex clang_createIndex(int excludeDeclarationsFromPCH, int displayDiagnostics)
-     * }
-     */
-    public static FunctionDescriptor clang_createIndex$descriptor() {
-        return clang_createIndex.DESC;
-    }
-
-    /**
-     * Downcall method handle for:
-     * {@snippet lang=c :
-     * CXIndex clang_createIndex(int excludeDeclarationsFromPCH, int displayDiagnostics)
-     * }
-     */
-    public static MethodHandle clang_createIndex$handle() {
-        return clang_createIndex.HANDLE;
-    }
-
-    /**
-     * Address for:
-     * {@snippet lang=c :
-     * CXIndex clang_createIndex(int excludeDeclarationsFromPCH, int displayDiagnostics)
-     * }
-     */
-    public static MemorySegment clang_createIndex$address() {
-        return clang_createIndex.ADDR;
-    }
-
-    /**
-     * {@snippet lang=c :
-     * CXIndex clang_createIndex(int excludeDeclarationsFromPCH, int displayDiagnostics)
-     * }
-     */
-    public static MemorySegment clang_createIndex(int excludeDeclarationsFromPCH, int displayDiagnostics) {
-        var mh$ = clang_createIndex.HANDLE;
-        try {
-            if (TRACE_DOWNCALLS) {
-                traceDowncall("clang_createIndex", excludeDeclarationsFromPCH, displayDiagnostics);
-            }
-            return (MemorySegment)mh$.invokeExact(excludeDeclarationsFromPCH, displayDiagnostics);
-        } catch (Error | RuntimeException ex) {
-           throw ex;
-        } catch (Throwable ex$) {
-           throw new AssertionError("should not reach here", ex$);
-        }
-    }
-
-    private static class clang_disposeIndex {
-        public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(
-            Index_h.C_POINTER
-        );
-
-        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_disposeIndex");
-
-        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
-    }
-
-    /**
-     * Function descriptor for:
-     * {@snippet lang=c :
-     * void clang_disposeIndex(CXIndex index)
-     * }
-     */
-    public static FunctionDescriptor clang_disposeIndex$descriptor() {
-        return clang_disposeIndex.DESC;
-    }
-
-    /**
-     * Downcall method handle for:
-     * {@snippet lang=c :
-     * void clang_disposeIndex(CXIndex index)
-     * }
-     */
-    public static MethodHandle clang_disposeIndex$handle() {
-        return clang_disposeIndex.HANDLE;
-    }
-
-    /**
-     * Address for:
-     * {@snippet lang=c :
-     * void clang_disposeIndex(CXIndex index)
-     * }
-     */
-    public static MemorySegment clang_disposeIndex$address() {
-        return clang_disposeIndex.ADDR;
-    }
-
-    /**
-     * {@snippet lang=c :
-     * void clang_disposeIndex(CXIndex index)
-     * }
-     */
-    public static void clang_disposeIndex(MemorySegment index) {
-        var mh$ = clang_disposeIndex.HANDLE;
-        try {
-            if (TRACE_DOWNCALLS) {
-                traceDowncall("clang_disposeIndex", index);
-            }
-            mh$.invokeExact(index);
-        } catch (Error | RuntimeException ex) {
-           throw ex;
-        } catch (Throwable ex$) {
-           throw new AssertionError("should not reach here", ex$);
-        }
-    }
-
-    private static class clang_getLocation {
-        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
-            CXSourceLocation.layout(),
-            Index_h.C_POINTER,
-            Index_h.C_POINTER,
-            Index_h.C_INT,
-            Index_h.C_INT
-        );
-
-        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_getLocation");
-
-        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
-    }
-
-    /**
-     * Function descriptor for:
-     * {@snippet lang=c :
-     * CXSourceLocation clang_getLocation(CXTranslationUnit tu, CXFile file, unsigned int line, unsigned int column)
-     * }
-     */
-    public static FunctionDescriptor clang_getLocation$descriptor() {
-        return clang_getLocation.DESC;
-    }
-
-    /**
-     * Downcall method handle for:
-     * {@snippet lang=c :
-     * CXSourceLocation clang_getLocation(CXTranslationUnit tu, CXFile file, unsigned int line, unsigned int column)
-     * }
-     */
-    public static MethodHandle clang_getLocation$handle() {
-        return clang_getLocation.HANDLE;
-    }
-
-    /**
-     * Address for:
-     * {@snippet lang=c :
-     * CXSourceLocation clang_getLocation(CXTranslationUnit tu, CXFile file, unsigned int line, unsigned int column)
-     * }
-     */
-    public static MemorySegment clang_getLocation$address() {
-        return clang_getLocation.ADDR;
-    }
-
-    /**
-     * {@snippet lang=c :
-     * CXSourceLocation clang_getLocation(CXTranslationUnit tu, CXFile file, unsigned int line, unsigned int column)
-     * }
-     */
-    public static MemorySegment clang_getLocation(SegmentAllocator allocator, MemorySegment tu, MemorySegment file, int line, int column) {
-        var mh$ = clang_getLocation.HANDLE;
-        try {
-            if (TRACE_DOWNCALLS) {
-                traceDowncall("clang_getLocation", allocator, tu, file, line, column);
-            }
-            return (MemorySegment)mh$.invokeExact(allocator, tu, file, line, column);
-        } catch (Error | RuntimeException ex) {
-           throw ex;
-        } catch (Throwable ex$) {
-           throw new AssertionError("should not reach here", ex$);
-        }
-    }
-
-    private static class clang_getLocationForOffset {
-        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
-            CXSourceLocation.layout(),
-            Index_h.C_POINTER,
-            Index_h.C_POINTER,
-            Index_h.C_INT
-        );
-
-        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_getLocationForOffset");
-
-        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
-    }
-
-    /**
-     * Function descriptor for:
-     * {@snippet lang=c :
-     * CXSourceLocation clang_getLocationForOffset(CXTranslationUnit tu, CXFile file, unsigned int offset)
-     * }
-     */
-    public static FunctionDescriptor clang_getLocationForOffset$descriptor() {
-        return clang_getLocationForOffset.DESC;
-    }
-
-    /**
-     * Downcall method handle for:
-     * {@snippet lang=c :
-     * CXSourceLocation clang_getLocationForOffset(CXTranslationUnit tu, CXFile file, unsigned int offset)
-     * }
-     */
-    public static MethodHandle clang_getLocationForOffset$handle() {
-        return clang_getLocationForOffset.HANDLE;
-    }
-
-    /**
-     * Address for:
-     * {@snippet lang=c :
-     * CXSourceLocation clang_getLocationForOffset(CXTranslationUnit tu, CXFile file, unsigned int offset)
-     * }
-     */
-    public static MemorySegment clang_getLocationForOffset$address() {
-        return clang_getLocationForOffset.ADDR;
-    }
-
-    /**
-     * {@snippet lang=c :
-     * CXSourceLocation clang_getLocationForOffset(CXTranslationUnit tu, CXFile file, unsigned int offset)
-     * }
-     */
-    public static MemorySegment clang_getLocationForOffset(SegmentAllocator allocator, MemorySegment tu, MemorySegment file, int offset) {
-        var mh$ = clang_getLocationForOffset.HANDLE;
-        try {
-            if (TRACE_DOWNCALLS) {
-                traceDowncall("clang_getLocationForOffset", allocator, tu, file, offset);
-            }
-            return (MemorySegment)mh$.invokeExact(allocator, tu, file, offset);
-        } catch (Error | RuntimeException ex) {
-           throw ex;
-        } catch (Throwable ex$) {
-           throw new AssertionError("should not reach here", ex$);
-        }
-    }
-
-    private static class clang_getNumDiagnostics {
-        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
-            Index_h.C_INT,
-            Index_h.C_POINTER
-        );
-
-        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_getNumDiagnostics");
-
-        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
-    }
-
-    /**
-     * Function descriptor for:
-     * {@snippet lang=c :
-     * unsigned int clang_getNumDiagnostics(CXTranslationUnit Unit)
-     * }
-     */
-    public static FunctionDescriptor clang_getNumDiagnostics$descriptor() {
-        return clang_getNumDiagnostics.DESC;
-    }
-
-    /**
-     * Downcall method handle for:
-     * {@snippet lang=c :
-     * unsigned int clang_getNumDiagnostics(CXTranslationUnit Unit)
-     * }
-     */
-    public static MethodHandle clang_getNumDiagnostics$handle() {
-        return clang_getNumDiagnostics.HANDLE;
-    }
-
-    /**
-     * Address for:
-     * {@snippet lang=c :
-     * unsigned int clang_getNumDiagnostics(CXTranslationUnit Unit)
-     * }
-     */
-    public static MemorySegment clang_getNumDiagnostics$address() {
-        return clang_getNumDiagnostics.ADDR;
-    }
-
-    /**
-     * {@snippet lang=c :
-     * unsigned int clang_getNumDiagnostics(CXTranslationUnit Unit)
-     * }
-     */
-    public static int clang_getNumDiagnostics(MemorySegment Unit) {
-        var mh$ = clang_getNumDiagnostics.HANDLE;
-        try {
-            if (TRACE_DOWNCALLS) {
-                traceDowncall("clang_getNumDiagnostics", Unit);
-            }
-            return (int)mh$.invokeExact(Unit);
-        } catch (Error | RuntimeException ex) {
-           throw ex;
-        } catch (Throwable ex$) {
-           throw new AssertionError("should not reach here", ex$);
-        }
-    }
-
-    private static class clang_getDiagnostic {
-        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
-            Index_h.C_POINTER,
-            Index_h.C_POINTER,
-            Index_h.C_INT
-        );
-
-        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_getDiagnostic");
-
-        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
-    }
-
-    /**
-     * Function descriptor for:
-     * {@snippet lang=c :
-     * CXDiagnostic clang_getDiagnostic(CXTranslationUnit Unit, unsigned int Index)
-     * }
-     */
-    public static FunctionDescriptor clang_getDiagnostic$descriptor() {
-        return clang_getDiagnostic.DESC;
-    }
-
-    /**
-     * Downcall method handle for:
-     * {@snippet lang=c :
-     * CXDiagnostic clang_getDiagnostic(CXTranslationUnit Unit, unsigned int Index)
-     * }
-     */
-    public static MethodHandle clang_getDiagnostic$handle() {
-        return clang_getDiagnostic.HANDLE;
-    }
-
-    /**
-     * Address for:
-     * {@snippet lang=c :
-     * CXDiagnostic clang_getDiagnostic(CXTranslationUnit Unit, unsigned int Index)
-     * }
-     */
-    public static MemorySegment clang_getDiagnostic$address() {
-        return clang_getDiagnostic.ADDR;
-    }
-
-    /**
-     * {@snippet lang=c :
-     * CXDiagnostic clang_getDiagnostic(CXTranslationUnit Unit, unsigned int Index)
-     * }
-     */
-    public static MemorySegment clang_getDiagnostic(MemorySegment Unit, int Index) {
-        var mh$ = clang_getDiagnostic.HANDLE;
-        try {
-            if (TRACE_DOWNCALLS) {
-                traceDowncall("clang_getDiagnostic", Unit, Index);
-            }
-            return (MemorySegment)mh$.invokeExact(Unit, Index);
         } catch (Error | RuntimeException ex) {
            throw ex;
         } catch (Throwable ex$) {
@@ -3442,6 +3502,15 @@ public class Index_h extends Index_h$shared {
     public static int CXCursor_ObjCSelfExpr() {
         return CXCursor_ObjCSelfExpr;
     }
+    private static final int CXCursor_OMPArraySectionExpr = (int)147L;
+    /**
+     * {@snippet lang=c :
+     * enum CXCursorKind.CXCursor_OMPArraySectionExpr = 147
+     * }
+     */
+    public static int CXCursor_OMPArraySectionExpr() {
+        return CXCursor_OMPArraySectionExpr;
+    }
     private static final int CXCursor_ObjCAvailabilityCheckExpr = (int)148L;
     /**
      * {@snippet lang=c :
@@ -3460,10 +3529,10 @@ public class Index_h extends Index_h$shared {
     public static int CXCursor_FixedPointLiteral() {
         return CXCursor_FixedPointLiteral;
     }
-    private static final int CXCursor_LastExpr = (int)156L;
+    private static final int CXCursor_LastExpr = (int)152L;
     /**
      * {@snippet lang=c :
-     * enum CXCursorKind.CXCursor_LastExpr = 156
+     * enum CXCursorKind.CXCursor_LastExpr = 152
      * }
      */
     public static int CXCursor_LastExpr() {
@@ -4252,19 +4321,19 @@ public class Index_h extends Index_h$shared {
     public static int CXCursor_OMPParallelMasterTaskLoopSimdDirective() {
         return CXCursor_OMPParallelMasterTaskLoopSimdDirective;
     }
-    private static final int CXCursor_LastStmt = (int)333L;
+    private static final int CXCursor_LastStmt = (int)293L;
     /**
      * {@snippet lang=c :
-     * enum CXCursorKind.CXCursor_LastStmt = 333
+     * enum CXCursorKind.CXCursor_LastStmt = 293
      * }
      */
     public static int CXCursor_LastStmt() {
         return CXCursor_LastStmt;
     }
-    private static final int CXCursor_TranslationUnit = (int)350L;
+    private static final int CXCursor_TranslationUnit = (int)300L;
     /**
      * {@snippet lang=c :
-     * enum CXCursorKind.CXCursor_TranslationUnit = 350
+     * enum CXCursorKind.CXCursor_TranslationUnit = 300
      * }
      */
     public static int CXCursor_TranslationUnit() {
@@ -4774,10 +4843,10 @@ public class Index_h extends Index_h$shared {
     public static int CXCursor_FirstExtraDecl() {
         return CXCursor_FirstExtraDecl;
     }
-    private static final int CXCursor_LastExtraDecl = (int)604L;
+    private static final int CXCursor_LastExtraDecl = (int)603L;
     /**
      * {@snippet lang=c :
-     * enum CXCursorKind.CXCursor_LastExtraDecl = 604
+     * enum CXCursorKind.CXCursor_LastExtraDecl = 603
      * }
      */
     public static int CXCursor_LastExtraDecl() {
@@ -4805,7 +4874,7 @@ public class Index_h extends Index_h$shared {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * CXCursor clang_getNullCursor(void)
+     * CXCursor clang_getNullCursor()
      * }
      */
     public static FunctionDescriptor clang_getNullCursor$descriptor() {
@@ -4815,7 +4884,7 @@ public class Index_h extends Index_h$shared {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * CXCursor clang_getNullCursor(void)
+     * CXCursor clang_getNullCursor()
      * }
      */
     public static MethodHandle clang_getNullCursor$handle() {
@@ -4825,7 +4894,7 @@ public class Index_h extends Index_h$shared {
     /**
      * Address for:
      * {@snippet lang=c :
-     * CXCursor clang_getNullCursor(void)
+     * CXCursor clang_getNullCursor()
      * }
      */
     public static MemorySegment clang_getNullCursor$address() {
@@ -4834,7 +4903,7 @@ public class Index_h extends Index_h$shared {
 
     /**
      * {@snippet lang=c :
-     * CXCursor clang_getNullCursor(void)
+     * CXCursor clang_getNullCursor()
      * }
      */
     public static MemorySegment clang_getNullCursor(SegmentAllocator allocator) {
@@ -6072,10 +6141,10 @@ public class Index_h extends Index_h$shared {
     public static int CXType_FirstBuiltin() {
         return CXType_FirstBuiltin;
     }
-    private static final int CXType_LastBuiltin = (int)40L;
+    private static final int CXType_LastBuiltin = (int)39L;
     /**
      * {@snippet lang=c :
-     * enum CXTypeKind.CXType_LastBuiltin = 40
+     * enum CXTypeKind.CXType_LastBuiltin = 39
      * }
      */
     public static int CXType_LastBuiltin() {
@@ -6774,15 +6843,6 @@ public class Index_h extends Index_h$shared {
     public static int CXType_ExtVector() {
         return CXType_ExtVector;
     }
-    private static final int CXType_PredefinedSugar = (int)182L;
-    /**
-     * {@snippet lang=c :
-     * enum CXTypeKind.CXType_PredefinedSugar = 182
-     * }
-     */
-    public static int CXType_PredefinedSugar() {
-        return CXType_PredefinedSugar;
-    }
     private static final int CXCallingConv_Default = (int)0L;
     /**
      * {@snippet lang=c :
@@ -7317,66 +7377,6 @@ public class Index_h extends Index_h$shared {
                 traceDowncall("clang_getEnumConstantDeclUnsignedValue", C);
             }
             return (long)mh$.invokeExact(C);
-        } catch (Error | RuntimeException ex) {
-           throw ex;
-        } catch (Throwable ex$) {
-           throw new AssertionError("should not reach here", ex$);
-        }
-    }
-
-    private static class clang_Cursor_isBitField {
-        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
-            Index_h.C_INT,
-            CXCursor.layout()
-        );
-
-        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_Cursor_isBitField");
-
-        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
-    }
-
-    /**
-     * Function descriptor for:
-     * {@snippet lang=c :
-     * unsigned int clang_Cursor_isBitField(CXCursor C)
-     * }
-     */
-    public static FunctionDescriptor clang_Cursor_isBitField$descriptor() {
-        return clang_Cursor_isBitField.DESC;
-    }
-
-    /**
-     * Downcall method handle for:
-     * {@snippet lang=c :
-     * unsigned int clang_Cursor_isBitField(CXCursor C)
-     * }
-     */
-    public static MethodHandle clang_Cursor_isBitField$handle() {
-        return clang_Cursor_isBitField.HANDLE;
-    }
-
-    /**
-     * Address for:
-     * {@snippet lang=c :
-     * unsigned int clang_Cursor_isBitField(CXCursor C)
-     * }
-     */
-    public static MemorySegment clang_Cursor_isBitField$address() {
-        return clang_Cursor_isBitField.ADDR;
-    }
-
-    /**
-     * {@snippet lang=c :
-     * unsigned int clang_Cursor_isBitField(CXCursor C)
-     * }
-     */
-    public static int clang_Cursor_isBitField(MemorySegment C) {
-        var mh$ = clang_Cursor_isBitField.HANDLE;
-        try {
-            if (TRACE_DOWNCALLS) {
-                traceDowncall("clang_Cursor_isBitField", C);
-            }
-            return (int)mh$.invokeExact(C);
         } catch (Error | RuntimeException ex) {
            throw ex;
         } catch (Throwable ex$) {
@@ -9217,6 +9217,66 @@ public class Index_h extends Index_h$shared {
            throw new AssertionError("should not reach here", ex$);
         }
     }
+
+    private static class clang_Cursor_isBitField {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            Index_h.C_INT,
+            CXCursor.layout()
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_Cursor_isBitField");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * unsigned int clang_Cursor_isBitField(CXCursor C)
+     * }
+     */
+    public static FunctionDescriptor clang_Cursor_isBitField$descriptor() {
+        return clang_Cursor_isBitField.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * unsigned int clang_Cursor_isBitField(CXCursor C)
+     * }
+     */
+    public static MethodHandle clang_Cursor_isBitField$handle() {
+        return clang_Cursor_isBitField.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * unsigned int clang_Cursor_isBitField(CXCursor C)
+     * }
+     */
+    public static MemorySegment clang_Cursor_isBitField$address() {
+        return clang_Cursor_isBitField.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * unsigned int clang_Cursor_isBitField(CXCursor C)
+     * }
+     */
+    public static int clang_Cursor_isBitField(MemorySegment C) {
+        var mh$ = clang_Cursor_isBitField.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("clang_Cursor_isBitField", C);
+            }
+            return (int)mh$.invokeExact(C);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
     private static final int CXChildVisit_Break = (int)0L;
     /**
      * {@snippet lang=c :
@@ -9972,67 +10032,6 @@ public class Index_h extends Index_h$shared {
         }
     }
 
-    private static class clang_getTypePrettyPrinted {
-        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
-            CXString.layout(),
-            CXType.layout(),
-            Index_h.C_POINTER
-        );
-
-        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_getTypePrettyPrinted");
-
-        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
-    }
-
-    /**
-     * Function descriptor for:
-     * {@snippet lang=c :
-     * CXString clang_getTypePrettyPrinted(CXType CT, CXPrintingPolicy cxPolicy)
-     * }
-     */
-    public static FunctionDescriptor clang_getTypePrettyPrinted$descriptor() {
-        return clang_getTypePrettyPrinted.DESC;
-    }
-
-    /**
-     * Downcall method handle for:
-     * {@snippet lang=c :
-     * CXString clang_getTypePrettyPrinted(CXType CT, CXPrintingPolicy cxPolicy)
-     * }
-     */
-    public static MethodHandle clang_getTypePrettyPrinted$handle() {
-        return clang_getTypePrettyPrinted.HANDLE;
-    }
-
-    /**
-     * Address for:
-     * {@snippet lang=c :
-     * CXString clang_getTypePrettyPrinted(CXType CT, CXPrintingPolicy cxPolicy)
-     * }
-     */
-    public static MemorySegment clang_getTypePrettyPrinted$address() {
-        return clang_getTypePrettyPrinted.ADDR;
-    }
-
-    /**
-     * {@snippet lang=c :
-     * CXString clang_getTypePrettyPrinted(CXType CT, CXPrintingPolicy cxPolicy)
-     * }
-     */
-    public static MemorySegment clang_getTypePrettyPrinted(SegmentAllocator allocator, MemorySegment CT, MemorySegment cxPolicy) {
-        var mh$ = clang_getTypePrettyPrinted.HANDLE;
-        try {
-            if (TRACE_DOWNCALLS) {
-                traceDowncall("clang_getTypePrettyPrinted", allocator, CT, cxPolicy);
-            }
-            return (MemorySegment)mh$.invokeExact(allocator, CT, cxPolicy);
-        } catch (Error | RuntimeException ex) {
-           throw ex;
-        } catch (Throwable ex$) {
-           throw new AssertionError("should not reach here", ex$);
-        }
-    }
-
     private static class clang_getCursorDisplayName {
         public static final FunctionDescriptor DESC = FunctionDescriptor.of(
             CXString.layout(),
@@ -10333,6 +10332,66 @@ public class Index_h extends Index_h$shared {
         }
     }
 
+    private static class clang_Cursor_getRawCommentText {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            CXString.layout(),
+            CXCursor.layout()
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_Cursor_getRawCommentText");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * CXString clang_Cursor_getRawCommentText(CXCursor C)
+     * }
+     */
+    public static FunctionDescriptor clang_Cursor_getRawCommentText$descriptor() {
+        return clang_Cursor_getRawCommentText.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * CXString clang_Cursor_getRawCommentText(CXCursor C)
+     * }
+     */
+    public static MethodHandle clang_Cursor_getRawCommentText$handle() {
+        return clang_Cursor_getRawCommentText.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * CXString clang_Cursor_getRawCommentText(CXCursor C)
+     * }
+     */
+    public static MemorySegment clang_Cursor_getRawCommentText$address() {
+        return clang_Cursor_getRawCommentText.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * CXString clang_Cursor_getRawCommentText(CXCursor C)
+     * }
+     */
+    public static MemorySegment clang_Cursor_getRawCommentText(SegmentAllocator allocator, MemorySegment C) {
+        var mh$ = clang_Cursor_getRawCommentText.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("clang_Cursor_getRawCommentText", allocator, C);
+            }
+            return (MemorySegment)mh$.invokeExact(allocator, C);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
     private static class clang_Cursor_getMangling {
         public static final FunctionDescriptor DESC = FunctionDescriptor.of(
             CXString.layout(),
@@ -10438,62 +10497,6 @@ public class Index_h extends Index_h$shared {
         return CXToken_Comment;
     }
 
-    /**
-     * Function descriptor for:
-     * {@snippet lang = c:
-     * CXToken *clang_getToken(CXTranslationUnit TU, CXSourceLocation Location)
-     *}
-     */
-    public static FunctionDescriptor clang_getToken$descriptor() {
-        return clang_getToken.DESC;
-    }
-
-    /**
-     * Downcall method handle for:
-     * {@snippet lang = c:
-     * CXToken *clang_getToken(CXTranslationUnit TU, CXSourceLocation Location)
-     *}
-     */
-    public static MethodHandle clang_getToken$handle() {
-        return clang_getToken.HANDLE;
-    }
-
-    /**
-     * Address for:
-     * {@snippet lang = c:
-     * CXToken *clang_getToken(CXTranslationUnit TU, CXSourceLocation Location)
-     *}
-     */
-    public static MemorySegment clang_getToken$address() {
-        return clang_getToken.ADDR;
-    }
-
-    /**
-     * {@snippet lang = c:
-     * CXToken *clang_getToken(CXTranslationUnit TU, CXSourceLocation Location)
-     *}
-     */
-    public static MemorySegment clang_getToken(MemorySegment TU, MemorySegment Location) {
-        var mh$ = clang_getToken.HANDLE;
-        try {
-            if (TRACE_DOWNCALLS) {
-                traceDowncall("clang_getToken", TU, Location);
-            }
-            return (MemorySegment) mh$.invokeExact(TU, Location);
-        } catch (Error | RuntimeException ex) {
-            throw ex;
-        } catch (Throwable ex$) {
-            throw new AssertionError("should not reach here", ex$);
-        }
-    }
-
-    private static class clang_getToken {
-        public static final FunctionDescriptor DESC = FunctionDescriptor.of(Index_h.C_POINTER, Index_h.C_POINTER, CXSourceLocation.layout());
-
-        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("clang_getToken");
-
-        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
-    }
     private static class clang_getTokenKind {
         public static final FunctionDescriptor DESC = FunctionDescriptor.of(
             Index_h.C_INT,
@@ -10932,7 +10935,7 @@ public class Index_h extends Index_h$shared {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * CXString clang_getClangVersion(void)
+     * CXString clang_getClangVersion()
      * }
      */
     public static FunctionDescriptor clang_getClangVersion$descriptor() {
@@ -10942,7 +10945,7 @@ public class Index_h extends Index_h$shared {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * CXString clang_getClangVersion(void)
+     * CXString clang_getClangVersion()
      * }
      */
     public static MethodHandle clang_getClangVersion$handle() {
@@ -10952,7 +10955,7 @@ public class Index_h extends Index_h$shared {
     /**
      * Address for:
      * {@snippet lang=c :
-     * CXString clang_getClangVersion(void)
+     * CXString clang_getClangVersion()
      * }
      */
     public static MemorySegment clang_getClangVersion$address() {
@@ -10961,7 +10964,7 @@ public class Index_h extends Index_h$shared {
 
     /**
      * {@snippet lang=c :
-     * CXString clang_getClangVersion(void)
+     * CXString clang_getClangVersion()
      * }
      */
     public static MemorySegment clang_getClangVersion(SegmentAllocator allocator) {
@@ -11578,7 +11581,7 @@ public class Index_h extends Index_h$shared {
     private static final int CXResult_Success = (int)0L;
     /**
      * {@snippet lang=c :
-     * enum CXResult.CXResult_Success = 0
+     * enum <anonymous>.CXResult_Success = 0
      * }
      */
     public static int CXResult_Success() {
@@ -11587,7 +11590,7 @@ public class Index_h extends Index_h$shared {
     private static final int CXResult_Invalid = (int)1L;
     /**
      * {@snippet lang=c :
-     * enum CXResult.CXResult_Invalid = 1
+     * enum <anonymous>.CXResult_Invalid = 1
      * }
      */
     public static int CXResult_Invalid() {
@@ -11596,10 +11599,11 @@ public class Index_h extends Index_h$shared {
     private static final int CXResult_VisitBreak = (int)2L;
     /**
      * {@snippet lang=c :
-     * enum CXResult.CXResult_VisitBreak = 2
+     * enum <anonymous>.CXResult_VisitBreak = 2
      * }
      */
     public static int CXResult_VisitBreak() {
         return CXResult_VisitBreak;
     }
 }
+

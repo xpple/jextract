@@ -54,15 +54,15 @@ public class CXUnsavedFile {
 
     private static final GroupLayout $LAYOUT = (switch (Index_h.C_LONG) {
         case OfInt _ -> MemoryLayout.structLayout(
-             Index_h.C_POINTER.withName("Filename"),
-             Index_h.C_POINTER.withName("Contents"),
-             Index_h.C_LONG.withName("Length"),
-             MemoryLayout.paddingLayout(4)
+            Index_h.C_POINTER.withName("Filename"),
+            Index_h.C_POINTER.withName("Contents"),
+            Index_h.C_LONG.withName("Length"),
+            MemoryLayout.paddingLayout(4)
         );
         case OfLong _ -> MemoryLayout.structLayout(
-             Index_h.C_POINTER.withName("Filename"),
-             Index_h.C_POINTER.withName("Contents"),
-             Index_h.C_LONG.withName("Length")
+            Index_h.C_POINTER.withName("Filename"),
+            Index_h.C_POINTER.withName("Contents"),
+            Index_h.C_LONG.withName("Length")
         );
         default -> throw new IllegalStateException("Unhandled layout: " + Index_h.C_LONG);
     }).withName("CXUnsavedFile");
