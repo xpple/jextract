@@ -55,7 +55,7 @@ public class CXType {
         Index_h.C_INT.withName("kind"),
         MemoryLayout.paddingLayout(4),
         MemoryLayout.sequenceLayout(2, Index_h.C_POINTER).withName("data")
-    ).withName("CXType");
+    ).withName("$anon$3100:9");
 
     /**
      * The layout of this struct

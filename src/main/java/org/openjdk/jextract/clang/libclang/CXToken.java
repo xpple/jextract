@@ -54,7 +54,7 @@ public class CXToken {
     private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
         MemoryLayout.sequenceLayout(4, Index_h.C_INT).withName("int_data"),
         Index_h.C_POINTER.withName("ptr_data")
-    ).withName("CXToken");
+    ).withName("$anon$5037:9");
 
     /**
      * The layout of this struct

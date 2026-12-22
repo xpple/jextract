@@ -55,7 +55,7 @@ public class CXSourceLocation {
         MemoryLayout.sequenceLayout(2, Index_h.C_POINTER).withName("ptr_data"),
         Index_h.C_INT.withName("int_data"),
         MemoryLayout.paddingLayout(4)
-    ).withName("CXSourceLocation");
+    ).withName("$anon$44:9");
 
     /**
      * The layout of this struct

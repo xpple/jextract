@@ -56,7 +56,7 @@ public class CXCursor {
         Index_h.C_INT.withName("kind"),
         Index_h.C_INT.withName("xdata"),
         MemoryLayout.sequenceLayout(3, Index_h.C_POINTER).withName("data")
-    ).withName("CXCursor");
+    ).withName("$anon$2345:9");
 
     /**
      * The layout of this struct

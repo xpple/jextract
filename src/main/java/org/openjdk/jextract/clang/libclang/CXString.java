@@ -55,7 +55,7 @@ public class CXString {
         Index_h.C_POINTER.withName("data"),
         Index_h.C_INT.withName("private_flags"),
         MemoryLayout.paddingLayout(4)
-    ).withName("CXString");
+    ).withName("$anon$37:9");
 
     /**
      * The layout of this struct

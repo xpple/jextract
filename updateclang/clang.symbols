@@ -13,15 +13,15 @@
 
 ###
 
---include-struct CXCursor
+--include-typedef CXCursor
 --include-typedef CXCursorVisitor
 --include-typedef CXIndex
---include-struct CXSourceRange
---include-struct CXSourceLocation
---include-struct CXToken
+--include-typedef CXSourceRange
+--include-typedef CXSourceLocation
+--include-typedef CXToken
 --include-typedef CXTranslationUnit
---include-struct CXString
---include-struct CXType
+--include-typedef CXString
+--include-typedef CXType
 --include-struct CXUnsavedFile
 --include-constant CXCallingConv_AAPCS
 --include-constant CXCallingConv_AAPCS_VFP

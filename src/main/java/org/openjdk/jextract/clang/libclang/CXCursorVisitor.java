@@ -39,7 +39,11 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
 
 /**
  * {@snippet lang=c :
- * typedef enum CXChildVisitResult (*CXCursorVisitor)(CXCursor, CXCursor, CXClientData)
+ * typedef enum CXChildVisitResult {
+ *     CXChildVisit_Break,
+ *     CXChildVisit_Continue,
+ *     CXChildVisit_Recurse
+ * } (*CXCursorVisitor)(CXCursor, CXCursor, CXClientData)
  * }
  */
 public final class CXCursorVisitor {

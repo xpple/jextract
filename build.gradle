@@ -246,10 +246,6 @@ void createJtregTask(String name, String jacocoAgent, String os_lib_dir) {
                 "-retain:fail,error"
         ]
 
-        if (Os.isName("linux")) {
-            args += "-e:LD_PRELOAD=$buildDir/jextract-jdk-test-image/lib/libjsig.so"
-        }
-
         if (jacocoAgent != null) {
             String coverageFile = "$buildDir/jacoco-run/jextract.exec"
             String includes = "org.openjdk.jextract.*"

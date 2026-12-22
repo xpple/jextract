@@ -56,7 +56,7 @@ public class CXSourceRange {
         MemoryLayout.sequenceLayout(2, Index_h.C_POINTER).withName("ptr_data"),
         Index_h.C_INT.withName("begin_int_data"),
         Index_h.C_INT.withName("end_int_data")
-    ).withName("CXSourceRange");
+    ).withName("$anon$55:9");
 
     /**
      * The layout of this struct
