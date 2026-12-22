@@ -42,11 +42,17 @@ import org.openjdk.jextract.impl.UnsupportedFilter;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.spi.ToolProvider;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -212,8 +218,66 @@ public final class JextractTool {
      * @param args command line options passed
      */
     public static void main(String[] args) {
-        JextractTool m = new JextractTool(Logger.DEFAULT);
-        System.exit(m.run(args));
+        System.exit(bootstrap(new PrintWriter(System.out, true), new PrintWriter(System.err, true), args));
+    }
+
+    // called from bootstrap.c
+    private static void runFromBootstrap(String[] args) {
+        System.exit(new JextractTool(Logger.DEFAULT).run(args));
+    }
+
+    private static int bootstrap(PrintWriter out, PrintWriter err, String[] args) {
+        Path runtime = Path.of(System.getProperty("java.home"));
+        Path executable = runtime.resolve("bin/jextract-bootstrap");
+        Logger logger = new Logger(out, err);
+        if (Files.notExists(executable)) {
+            return new JextractTool(logger).run(args);
+        }
+
+        List<String> command = new ArrayList<>(List.of(executable.toString(), runtime.toString()));
+        Properties properties = System.getProperties();
+        for (String name : properties.stringPropertyNames()) {
+            if (name.startsWith("jextract.") || name.startsWith("libclang.") || name.equals("java.library.path")) {
+                command.add("-D" + name + "=" + properties.getProperty(name));
+            }
+        }
+        command.add("-Dstdout.encoding=UTF-8");
+        command.add("-Dstderr.encoding=UTF-8");
+        command.add("--");
+        Collections.addAll(command, args);
+
+        try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            Process process = new ProcessBuilder(command)
+                .directory(new File(System.getProperty("user.dir")))
+                .redirectInput(ProcessBuilder.Redirect.INHERIT)
+                .start();
+            try {
+                Future<Long> stdout = executor.submit(() -> copyOutput(process.inputReader(StandardCharsets.UTF_8), out));
+                Future<Long> stderr = executor.submit(() -> copyOutput(process.errorReader(StandardCharsets.UTF_8), err));
+                int status = process.waitFor();
+                stdout.get();
+                stderr.get();
+                return status;
+            } finally {
+                if (process.isAlive()) {
+                    process.destroyForcibly();
+                }
+            }
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            logger.fatal(ex);
+        } catch (IOException | ExecutionException ex) {
+            logger.fatal(ex);
+        }
+        return FATAL_ERROR;
+    }
+
+    private static long copyOutput(Reader source, PrintWriter destination) throws IOException {
+        try (source) {
+            return source.transferTo(destination);
+        } finally {
+            destination.flush();
+        }
     }
 
 
@@ -621,8 +685,7 @@ public final class JextractTool {
 
         @Override
         public int run(PrintWriter out, PrintWriter err, String... args) {
-            JextractTool instance = new JextractTool(new Logger(out, err));
-            return instance.run(args);
+            return bootstrap(out, err, args);
         }
     }
 

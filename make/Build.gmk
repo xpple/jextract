@@ -59,7 +59,18 @@ else
   LIBCLANG_COPY_PATH := "*clang.*"
 endif
 
-$(BUILD_MODULES_DIR): $(BUILD_CLASSES_DIR)
+ifneq ($(filter linux macosx,$(PLATFORM_OS)),)
+  JEXTRACT_BOOTSTRAP := $(BUILD_DIR)/bootstrap/jextract-bootstrap
+  JEXTRACT_BOOTSTRAP_ARGS := --cmds="$(dir $(JEXTRACT_BOOTSTRAP))"
+  JNI_PLATFORM := $(if $(filter macosx,$(PLATFORM_OS)),darwin,linux)
+  BOOTSTRAP_LIBS := $(if $(filter linux,$(PLATFORM_OS)),-ldl)
+
+  $(JEXTRACT_BOOTSTRAP): $(TOPDIR)/src/main/c/bootstrap.c
+	$(MKDIR) -p "$(@D)"
+	$(CC) $(CFLAGS) -std=c11 -pthread -I"$(PANAMA_JAVA_HOME)/include" -I"$(PANAMA_JAVA_HOME)/include/$(JNI_PLATFORM)" "$<" -o "$@" $(BOOTSTRAP_LIBS)
+endif
+
+$(BUILD_MODULES_DIR): $(BUILD_CLASSES_DIR) $(JEXTRACT_BOOTSTRAP)
 	$(MKDIR) -p $(BUILD_MODULES_DIR)
 	$(MKDIR) -p $(JEXTRACT_JMOD_LIBS_DIR)
 	$(MKDIR) -p $(JEXTRACT_JMOD_CONF_DIR)
@@ -72,22 +83,25 @@ $(BUILD_MODULES_DIR): $(BUILD_CLASSES_DIR)
 	  $(MV) "$(JEXTRACT_JMOD_LIBS_DIR)/libclang.so.$(LIBCLANG_VERSION)" "$(JEXTRACT_JMOD_LIBS_DIR)/libclang.so"
 
 	# create jextract jmod file
+	$(RM) -f "$(BUILD_MODULES_DIR)/org.openjdk.jextract.jmod"
 	$(FIXPATH) $(PANAMA_JAVA_HOME)/bin/jmod \
 	    create \
 	    --module-version=25 \
 	    --class-path=$(BUILD_CLASSES_DIR)/org.openjdk.jextract \
 	    --libs=$(JEXTRACT_JMOD_LIBS_DIR) \
 	    --conf=$(JEXTRACT_JMOD_CONF_DIR) \
+	    $(JEXTRACT_BOOTSTRAP_ARGS) \
 	    $(BUILD_MODULES_DIR)/org.openjdk.jextract.jmod
 
 $(JEXTRACT_IMAGE_DIR): $(BUILD_MODULES_DIR)
         # jlink the modules to create a custom runtime image for jextract
+	$(RM) -rf "$(JEXTRACT_IMAGE_DIR)/runtime"
 	$(FIXPATH) $(PANAMA_JAVA_HOME)/bin/jlink \
 	    --output "$(JEXTRACT_IMAGE_DIR)/runtime" \
 	    --module-path "$(BUILD_MODULES_DIR)" \
 	    --add-modules org.openjdk.jextract \
 	    --add-options "\"--enable-native-access=org.openjdk.jextract\""
-	$(MKDIR) $(JEXTRACT_IMAGE_DIR)/bin
+	$(MKDIR) -p "$(JEXTRACT_IMAGE_DIR)/bin"
 	$(CP) src/main/jextract "$(JEXTRACT_IMAGE_DIR)/bin"
 	$(CP) src/main/jextract.bat "$(JEXTRACT_IMAGE_DIR)/bin"
 	$(CP) src/main/jextract.ps1 "$(JEXTRACT_IMAGE_DIR)/bin"
@@ -95,6 +109,7 @@ $(JEXTRACT_IMAGE_DIR): $(BUILD_MODULES_DIR)
 
 $(JEXTRACT_IMAGE_TEST_JDK_DIR): $(JEXTRACT_IMAGE_DIR)
         # jlink the modules to create a custom runtime image for jextract testing
+	$(RM) -rf "$(JEXTRACT_IMAGE_TEST_JDK_DIR)"
 	$(FIXPATH) $(PANAMA_JAVA_HOME)/bin/jlink \
 	    -J-Djlink.debug=true \
 	    --output "$(JEXTRACT_IMAGE_TEST_JDK_DIR)" \

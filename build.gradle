@@ -98,8 +98,32 @@ task copyLibClang(type: Sync) {
     }
 }
 
+def jni_platform = Os.isName("linux") ? "linux" : Os.isFamily(Os.FAMILY_MAC) ? "darwin" : null
+def bootstrap_dir = "$buildDir/bootstrap"
+
+if (jni_platform != null) {
+    tasks.register("compileBootstrap", Exec) {
+        def source = file("src/main/c/bootstrap.c")
+        def jni_include = "$jdk_home/include"
+        inputs.files(source, "$jni_include/jni.h", "$jni_include/$jni_platform/jni_md.h")
+        outputs.file("$bootstrap_dir/jextract-bootstrap")
+        doFirst {
+            mkdir(bootstrap_dir)
+        }
+        executable = "cc"
+        args = ["-std=c11", "-pthread", "-I$jni_include", "-I$jni_include/$jni_platform", source, "-o", "$bootstrap_dir/jextract-bootstrap"]
+        if (jni_platform == "linux") {
+            args("-ldl")
+        }
+    }
+}
+
 task createJextractJmod(type: Exec) {
     dependsOn jar, copyLibClang
+    if (jni_platform != null) {
+        dependsOn "compileBootstrap"
+        inputs.file("$bootstrap_dir/jextract-bootstrap")
+    }
 
     // if these inputs or outputs change, gradle will rerun the task
     inputs.file(jar.archiveFile.get())
@@ -116,9 +140,8 @@ task createJextractJmod(type: Exec) {
           "--module-version=$jextract_version",
           "--class-path=" + jar.archiveFile.get(),
           "--libs=$jextract_jmod_inputs/libs",
-          "--conf=$jextract_jmod_inputs/conf",
-          "${jextract_jmod_file}"
-    ]
+          "--conf=$jextract_jmod_inputs/conf"
+    ] + (jni_platform != null ? ["--cmds=$bootstrap_dir"] : []) + [jextract_jmod_file]
 }
 
 task createJextractImage(type: Exec) {
